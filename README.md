@@ -1,7 +1,8 @@
 # 激光孔系对中研究交接
 
-更新于 2026-12-02。本文供换账号后接续硕士课题使用。当前阶段已从 Python 研究基线推进至 MATLAB 孔对中正演仿真（Python 基线保留用于交叉对算），实体台架属于后续验证。代码、实验室原始资料和 Obsidian 库另行保存。文中以文件名索引这些资料，并提供可公开访问的一手来源。
+更新于 2026-12-02。本文供换账号后接续硕士课题使用。当前阶段的仿真与算法已改在 Python 上实现，代码位于本仓库 [`python/`](python/)；MATLAB 版本的需求与进展保留作历史参考，实体台架属于后续验证。实验室原始资料和 Obsidian 库另行保存。文中以文件名索引这些资料，并提供可公开访问的一手来源。
 
+- **最新进展（2026-12-02）**：[Python 孔对中仿真、创新算法与网页展示交接](python-simulation-handoff.md)，含本轮结果与后续可补充的工作。
 - **需求规格**：[孔对中 MATLAB 仿真与算法研发需求说明](matlab-simulation-requirements.md)（含“展示版暂不含算法 / 双版本并行 / 理论与含误差三维展示图 / 算法创新迭代”明确约定）。
 - **进展交接**：[MATLAB 孔对中正演仿真与研发基线交接（2026-12-01）](matlab-simulation-handoff.md)。
 
@@ -54,7 +55,11 @@
 3. 同估激光和孔系有共同横向平移和倾斜共四个自由度。秩分析随读数时间戳定义而变。在线性漂移、截面共用时间的既有模型下，仅在同一轴向位置回测不能区分光束平移漂移和角漂移。应报告假设、回测地点、次数和数值条件。
 4. 本期任务书要求理想闭环、单源敏感度、联合 Monte Carlo（每工况至少 1000 次）、三基准比较、短基准放大、漂移回测、4/8/12 方位鲁棒性。已有最小闭环和部分可辨识性核查；完整统计评估及实体准确度尚待完成。
 
-### MATLAB 仿真建模与研发基线进展（2026-12-01 更新，12-02 明确版本边界）
+### Python 仿真、创新算法与网页展示（2026-12-02）
+
+MATLAB 方案受工具箱与许可证阻塞，已在 Python（仅依赖 NumPy）上重建正演、三基准评定与路线 A/B，并新增 Gen-1 ~ Gen-4 创新算法、本地网页与单文件 HTML 展示版（展示版不含算法）。64 项回归测试通过。主要结论：Gen-2/Gen-4 在变孔径重力弯曲、三棱圆、异常贴壁工况下把误差从约 5 μm 降到约 3.3 μm；随机游走漂移下改用 P3 往返协议的收益远大于改算法；重力弯曲只能辨识 δB − δC，δC/δB 需标定；约 3.2 μm 的误差底部来自与孔心混叠的落座偏移。详见 [python-simulation-handoff.md](python-simulation-handoff.md)。
+
+### MATLAB 仿真建模与研发基线进展（2026-12-01 更新，12-02 明确版本边界；已由上节 Python 版本接续）
 
 按导师与课题最新要求，正演仿真及后续算法均采用 MATLAB 实现，位于 `holeCorrect/simulation/matlab/`（`AGENTS.md` 已同步更新）；原 `simulation/` 下的 Python 包保留为研究基线用于交叉对算。本机为 MATLAB R2024a，**无 Optimization Toolbox**，仅使用 `\`、SVD、`fminsearch` 等自带函数。详细需求见 [matlab-simulation-requirements.md](matlab-simulation-requirements.md)，技术细节见 [matlab-simulation-handoff.md](matlab-simulation-handoff.md)。
 
@@ -84,4 +89,4 @@
 - 项目工作区：资料梳理/仿真与建模_任务书_2026-09-30.md、孔系对中_论文贡献定位与实施计划_2026-09-30.md、simulation/model.md、simulation/README.md、simulation/matlab/README.md（含主入口 `run_bore_forward.m`、正演 `simulate_bore_forward.m`、解算 `estimate_bore_alignment.m` / `bore_route_a.m` / `bore_route_b.m` 及自检/对算脚本）、仿真结果/week1_2/report.json。
 - Obsidian 库 Research：04-Projects/孔对中/硕士论文章节排布-同类学位论文比较与建议.md；04-Projects/孔对中/孔对中-误差分类与仿真注入对照表.md；03-Literature/孔对中/2023-吴祖冲-大直径孔系同轴度学位论文.md。论文笔记最底端有组会分节讲稿。
 - 本机组会图：资料梳理/孔内PSD安装原图/、资料梳理/吴祖冲算法组会配图/。原厂和作者图请按上述出处引用。
-- 接续时优先按 [matlab-simulation-requirements.md](matlab-simulation-requirements.md) 落实：① 拆分“不带算法展示版”与“带算法研发迭代版”；② 补齐理想理论与含误差工况的三维展示图；③ 核查 MATLAB R2024a 许可证状态并对微调后的代码补跑全量自检回归；④ 在研发版上围绕孔对中难点开展创新算法迭代，并补齐任务书七项分析。进入实体阶段时的优先问题仍是同一环规中对径中点的误差及其随方位、孔径和杆长的变化。
+- 原 MATLAB 待办中的双版本拆分、三维展示图与创新算法迭代已在 Python 版本完成。接续时优先按 [python-simulation-handoff.md](python-simulation-handoff.md) 第六节推进：① 补齐任务书剩余五项分析；② 与原 MATLAB / Python 基线同读数交叉对算；③ Windows 实测；④ δC/δB 标定方案。进入实体阶段时的优先问题仍是同一环规中对径中点的误差及其随方位、孔径和杆长的变化。

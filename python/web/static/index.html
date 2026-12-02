@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>孔系激光对中仿真</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/plotly.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>孔系激光对中仿真与解算</h1>
+  <div class="mode">
+    <label><input type="radio" name="mode" value="demo"> 展示版（不运行算法）</label>
+    <label><input type="radio" name="mode" value="research" checked> 研发版（含算法）</label>
+  </div>
+  <div id="status" class="status">加载中…</div>
+</header>
+<main>
+  <aside id="sidebar">
+    <div class="row">
+      <label>典型工况 <select id="scenario"><option value="">（自定义）</option></select></label>
+    </div>
+    <div class="row live-only">
+      <label>随机种子 <input id="seed" type="number" value="1" step="1"></label>
+    </div>
+    <div id="solver-box" class="research-only live-only">
+      <h3>求解器</h3>
+      <div id="solvers"></div>
+    </div>
+    <div class="static-only">
+      <p class="note">单文件展示版：结果已预先计算，可切换工况、旋转缩放三维图。需要调参请运行本地服务（python -m web.server）。</p>
+      <h3>当前工况参数</h3>
+      <div id="summary"></div>
+    </div>
+    <div id="form" class="live-only"></div>
+    <div class="actions live-only">
+      <button id="run" class="primary">运行仿真</button>
+      <button id="reset">恢复默认</button>
+    </div>
+  </aside>
+  <section id="content">
+    <nav class="tabs">
+      <button data-tab="tab-3d" class="active">三维视图</button>
+      <button data-tab="tab-readings">读数对比</button>
+      <button data-tab="tab-results" class="research-only">解算结果</button>
+      <button data-tab="tab-mc" class="research-only">Monte Carlo</button>
+    </nav>
+    <div id="tab-3d" class="tab active">
+      <div class="toolbar">
+        <label>横向放大倍数
+          <select id="scale">
+            <option value="1">×1（真实比例）</option>
+            <option value="100">×100</option>
+            <option value="500" selected>×500</option>
+            <option value="2000">×2000</option>
+          </select>
+        </label>
+        <label>显示
+          <select id="view-mode">
+            <option value="overlay">理想 + 含误差叠加</option>
+            <option value="ideal">仅理想工况</option>
+            <option value="errored">仅含误差工况</option>
+          </select>
+        </label>
+        <span id="layers"></span>
+      </div>
+      <div id="plot3d" class="plot tall"></div>
+      <p class="note">孔筒半径按真实尺寸绘制；孔心偏移、光束偏置与漂移、落座偏移按所选倍数放大到横向坐标。蓝色为理想理论工况，橙红色为含误差工况，绿色为各孔真实轴线。</p>
+    </div>
+    <div id="tab-readings" class="tab">
+      <div id="plot-readings" class="plot tall"></div>
+      <p class="note">PSD 局部读数（μm）。灰色叉号为光斑截断判为无效的读数，黑圈为注入了异常贴壁的读数。</p>
+    </div>
+    <div id="tab-results" class="tab">
+      <div class="toolbar">
+        <label>评定基准 <select id="datum"></select></label>
+      </div>
+      <div id="plot-results" class="plot"></div>
+      <div id="result-table"></div>
+      <div id="diag"></div>
+    </div>
+    <div id="tab-mc" class="tab">
+      <div class="toolbar live-only">
+        <label>次数 <input id="mc-runs" type="number" value="100" min="1" max="500"></label>
+        <label>评定基准 <select id="mc-datum"></select></label>
+        <button id="mc-run" class="primary">运行 Monte Carlo</button>
+      </div>
+      <div id="plot-mc" class="plot"></div>
+      <div id="mc-table"></div>
+      <p class="note">使用左侧当前参数，种子从 1000 起连续取值；每次抽样中所有求解器读取同一组读数。指标为 EndToEnd 等基准下各孔最大位置误差。</p>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

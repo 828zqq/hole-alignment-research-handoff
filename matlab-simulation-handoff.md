@@ -1,5 +1,7 @@
 # MATLAB 孔对中正演仿真与研发基线交接（2026-12-01）
 
+> 2026-12-02：本文记录的 MATLAB 工作已由 Python 版本接续，见 [python-simulation-handoff.md](python-simulation-handoff.md)。
+
 本文整理 2026-12-01 在本地工作区 `holeCorrect/simulation/matlab/` 完成的 MATLAB 孔对中正演仿真、误差建模与内部对照解算基线进展，供跨账号/跨工具接续使用。本仓库仅保留文档索引与技术交接，源码与结果文件另行保存在本机 `holeCorrect/` 目录。
 
 > **重要版本边界（2026-12-02 明确，详见 [需求说明](matlab-simulation-requirements.md)）**：

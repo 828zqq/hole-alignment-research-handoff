@@ -47,6 +47,8 @@
 
 ## 三、技术约束与交付边界
 
+> 2026-12-02 更新：实现平台改为 Python（仅依赖 NumPy），代码纳入本仓库 [`python/`](python/)，见 [python-simulation-handoff.md](python-simulation-handoff.md)。本文其余功能需求不变，下列 MATLAB 约束保留作历史记录。
+
 - **实现平台**：MATLAB（本机环境为 R2024a，无 Optimization Toolbox，所有代码仅依赖 MATLAB 核心自带函数，不调用 `lsqnonlin`、`fsolve`、`fmincon`）。
 - **验证基准**：原 Python 研究基线仅保留作独立数值交叉核对参考；仿真验证遵循“先理想模型与单源解析自检，再误差分析与统计评估”的流程，不把理想数值闭环解释为实体精度。
 - **仓库边界**：本 GitHub 交接仓库用于同步研究思路、需求规格、进度状态与文件索引；MATLAB 源码、原始实验资料与本地文献库仍按既有约定另行保存在本地工作区。
